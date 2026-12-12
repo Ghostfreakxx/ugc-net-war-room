@@ -1,6 +1,6 @@
 export default function ChronologyPage() {
   return (
-    <main className="min-h-screen bg-slate-950 text-white p-6 md:p-10">
+    <main className="min-h-screen bg-slate-950 text-white p-4 md:p-10">
       <h1 className="text-4xl font-bold mb-2">Chronology Notes</h1>
       <p className="text-slate-400 mb-8">
         High-memory order-based facts for UGC NET Political Science.

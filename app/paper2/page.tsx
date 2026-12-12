@@ -1496,7 +1496,7 @@ export default function Paper2Page() {
 
 ];
  return (
-    <main className="min-h-screen bg-slate-950 text-white p-6">
+    <main className="min-h-screen bg-slate-950 text-white p-4 md:p-10">
       <h1 className="text-3xl font-bold text-purple-300">
         UGC NET Paper 2
       </h1>
