@@ -247,22 +247,19 @@ const studyPlan = [
   "Nov weeks 1–2: Solve the last 8–10 PYQ papers unit-wise. Log every wrong answer into Trap Notes with the reason you got it wrong.",
   "Nov week 3 → Dec 7: Take 2–3 full timed mocks a week. Give each one about 2 hours of analysis.",
   "Late Nov: Current affairs sweep for 2026: amendments and bills, SC judgements, summits, appointments.",
-  "Fell behind? The Final Sprint page (/final-sprint) folds the missed mocks and current-affairs sweep into 12–16 December, with 97 new predicted questions in Daily MCQ.",
+  "Fell behind? The Final Sprint page (/final-sprint) folds the missed mocks and current-affairs sweep into 12–16 December, with 150+ predicted questions in Daily MCQ.",
   "Dec 8 → exam: Use only the 30 Second Revision Sheet, One Question One Trigger, your Mistake Bank and the practice questions on this page. Learn nothing new.",
   "Daily non-negotiable: the Daily MCQ page on this site at 25 questions a day (50 on weekends), plus 10 extra Paper 1 questions (reasoning + DI), because Paper 1 is where marks are cheapest.",
 ];
 
 export default function Jrf2027Page() {
   return (
-    <main className="min-h-screen bg-slate-950 text-white p-6 md:p-10">
-      <Link href="/" className="text-sm text-purple-300 hover:underline">
-        ← Back to War Room
-      </Link>
+    <main className="min-h-screen bg-slate-950 text-white p-4 md:p-10">
 
-      <h1 className="text-4xl font-bold mt-4 mb-2">JRF Mission: December 2026 Cycle</h1>
+      <h1 className="text-4xl font-bold mb-2">JRF Mission: December 2026 Cycle</h1>
       <p className="text-slate-400 mb-3 max-w-3xl">
-        A review of every note on this site, plus predictions for the exam on
-        14–19 December 2026.
+        A review of every note on this site, plus predictions for the December 2026 cycle
+        (window 14–19 December; your paper is on Wednesday 16 December).
       </p>
       <p className="text-sm text-amber-300/90 mb-8 max-w-3xl">
         Predictions are educated guesses based on PYQ patterns and events up to 2026.

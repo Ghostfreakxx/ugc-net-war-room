@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
+import Link from "next/link";
 import TodayBanner from "./daily/today-banner";
 
 type PYQNote = {
@@ -335,7 +336,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-slate-950 text-white">
       <div className="flex min-h-screen">
-        <aside className="w-72 border-r border-slate-800 bg-slate-900/70 p-6 hidden md:block">
+        <aside className="w-72 shrink-0 border-r border-slate-800 bg-slate-900/70 p-6 hidden md:block">
           <div className="mb-10">
             <h1 className="text-3xl font-bold tracking-wide">UGC NET</h1>
             <p className="text-sm text-slate-300 mt-1">Political Science</p>
@@ -367,80 +368,52 @@ export default function Home() {
           </div>
         </aside>
 
-        <section className="flex-1 p-5 md:p-10 overflow-hidden">
+        <section className="flex-1 min-w-0 p-4 md:p-10">
           <div className="mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold">
-             Welcome to the UGC NET Political Science War Room
+            <h2 className="text-2xl md:text-4xl font-bold">
+              Welcome to the UGC NET Political Science War Room
             </h2>
             <p className="text-slate-400 mt-2">
               Daily revision for the December 2026 cycle
             </p>
           </div>
 
-          <a
+          <Link
             href="/final-sprint"
             className="block rounded-2xl border border-amber-400/60 bg-amber-500/10 p-5 mb-4 hover:border-amber-300 transition"
           >
             <p className="text-2xl font-bold">🏁 Final Sprint: exam on Wednesday 16 December</p>
             <p className="text-amber-100 mt-1">
-              4-day catch-up plan, 97 new predicted questions and a last-minute fact sheet →
+              4-day catch-up plan, 150+ predicted questions and a last-minute fact sheet →
             </p>
-          </a>
+          </Link>
 
           <TodayBanner />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 mb-8">
-            <Card title="PYQ Notes" value={`${pyqNotes.length} notes`} icon="📄" />
-            <Card title="Topic Notes" value={`${topicNotes.length} notes`} icon="📚" />
-            <Card title="Trap Notes" value={`${trapNotes.length} traps`} icon="⚠️" />
-            <a
-  href="/jrf-2027"
-  className="rounded-2xl border border-fuchsia-500/60 bg-slate-900/70 p-5 flex flex-col justify-center hover:border-fuchsia-400 transition"
->
-  <div className="text-4xl mb-4">🎯</div>
-  <h3 className="text-xl font-bold">JRF Dec 2026</h3>
-  <p className="text-slate-400 mt-1">Review + predictions</p>
-</a>
-<a
-  href="/question-lab"
-  className="rounded-2xl border border-fuchsia-500/60 bg-slate-900/70 p-5 flex flex-col justify-center hover:border-fuchsia-400 transition"
->
-  <div className="text-4xl mb-4">🔬</div>
-  <h3 className="text-xl font-bold">Question Lab</h3>
-  <p className="text-slate-400 mt-1">How NTA sets Paper 2</p>
-</a>
-<a
-  href="/daily"
-  className="rounded-2xl border border-green-500/60 bg-slate-900/70 p-5 flex flex-col justify-center hover:border-green-400 transition"
->
-  <div className="text-4xl mb-4">✅</div>
-  <h3 className="text-xl font-bold">Daily MCQ</h3>
-  <p className="text-slate-400 mt-1">10 questions a day</p>
-</a>
-            <Card title="Memory Bank" value="Active" icon="🧠" />
-            
-          <a
-  href="/paper2"
-  className="block rounded-2xl border border-slate-700 bg-slate-900 p-5 hover:bg-slate-800"
->
-  <div className="text-3xl">📚</div>
-  <div className="mt-3 text-lg font-bold text-white">Paper 2</div>
-  <div className="text-sm text-slate-400">Political Science</div>
-</a>
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4 mb-8">
+            <Tile href="/final-sprint" icon="🏁" title="Final Sprint" sub="Plan to 16 Dec" accent />
+            <Tile href="/daily" icon="✅" title="Daily MCQ" sub="Incl. predicted set" accent />
+            <Tile href="/paper1" icon="🧠" title="Paper 1" sub="Teaching & research aptitude" />
+            <Tile href="/paper2" icon="📚" title="Paper 2" sub="Political Science notes" />
+            <Tile href="/chronology" icon="⏳" title="Chronology" sub="Order-based facts" />
+            <Tile href="/jrf-2027" icon="🎯" title="JRF Predictions" sub="Unit-wise review" />
+            <Tile href="/question-lab" icon="🔬" title="Question Lab" sub="How NTA sets Paper 2" />
+            <Tile onClick={() => setActiveSection("Trap Notes")} icon="⚠️" title="Trap Notes" sub={`${trapNotes.length} traps`} />
+          </div>
 
-<a
-  href="/paper1"
-  className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 flex flex-col justify-center hover:border-fuchsia-500 transition"
->
-  <div className="text-4xl mb-4">🧠</div>
-
-  <h3 className="text-xl font-bold">Paper 1</h3>
-
-  <p className="text-slate-400 mt-1">
-    Teaching and research aptitude
-  </p>
-</a>
-</div>
+          <div className="md:hidden flex gap-2 overflow-x-auto mb-5 -mx-1 px-1 [scrollbar-width:none]">
+            {sections.map((section) => (
+              <button
+                key={section}
+                onClick={() => setActiveSection(section)}
+                className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-sm transition ${
+                  activeSection === section ? "bg-fuchsia-600 text-white" : "bg-slate-800/70 text-slate-300"
+                }`}
+              >
+                {section}
+              </button>
+            ))}
+          </div>
 
           {activeSection === "Dashboard" && (
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
@@ -530,21 +503,44 @@ export default function Home() {
   );
 }
 
-function Card({
-  title,
-  value,
+function Tile({
+  href,
+  onClick,
   icon,
+  title,
+  sub,
+  accent = false,
 }: {
-  title: string;
-  value: string;
+  href?: string;
+  onClick?: () => void;
   icon: string;
+  title: string;
+  sub: string;
+  accent?: boolean;
 }) {
+  const className = `block text-left rounded-2xl border p-4 md:p-5 transition hover:-translate-y-0.5 ${
+    accent
+      ? "border-fuchsia-500/60 bg-fuchsia-500/10 hover:border-fuchsia-400"
+      : "border-slate-800 bg-slate-900/70 hover:border-fuchsia-500"
+  }`;
+  const body = (
+    <>
+      <div className="text-3xl md:text-4xl mb-2 md:mb-3">{icon}</div>
+      <h3 className="text-base md:text-xl font-bold">{title}</h3>
+      <p className="text-xs md:text-sm text-slate-400 mt-1">{sub}</p>
+    </>
+  );
+  if (href) {
+    return (
+      <Link href={href} className={className}>
+        {body}
+      </Link>
+    );
+  }
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 shadow-lg shadow-black/20">
-      <div className="text-4xl mb-4">{icon}</div>
-      <h3 className="text-xl font-bold">{title}</h3>
-      <p className="text-slate-400 mt-1">{value}</p>
-    </div>
+    <button type="button" onClick={onClick} className={className}>
+      {body}
+    </button>
   );
 }
 

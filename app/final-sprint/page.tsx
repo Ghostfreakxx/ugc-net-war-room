@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { predictedDec2026 } from "../daily/bank-dec2026";
 import { KEY_PREFIX, parse, subscribe, todayKey, useStoredValue, writeKey } from "../daily/progress";
 
 // Catch-up plan for the last four days before the exam on Wednesday 16 December 2026.
@@ -9,6 +10,7 @@ import { KEY_PREFIX, parse, subscribe, todayKey, useStoredValue, writeKey } from
 
 const EXAM_DAY = "2026-12-16";
 const DONE_KEY = `${KEY_PREFIX}sprint`;
+const PREDICTED_COUNT = predictedDec2026.length;
 
 type Task = { id: string; text: string; link?: { href: string; label: string } };
 type Day = { date: string; title: string; goal: string; tasks: Task[] };
@@ -28,9 +30,9 @@ const plan: Day[] = [
   {
     date: "2026-12-13",
     title: "Sunday 13 Dec: one mock under exam conditions",
-    goal: "You missed the November mocks. One honest timed run now is worth more than three half-done ones. After today you will have seen every predicted question.",
+    goal: "You missed the November mocks. One honest timed run now is worth more than three half-done ones.",
     tasks: [
-      { id: "u1", text: "Timed run, no phone, at your exam shift time: Daily MCQ → 🎯 Dec 2026 predicted at 50 (batch 2: with Saturday that covers all 97), 60 min. Then Past-paper only at 50, 60 min." },
+      { id: "u1", text: "Timed run, no phone, at your exam shift time: Daily MCQ → 🎯 Dec 2026 predicted at 50 (batch 2, new questions), 60 min. Then Past-paper only at 50, 60 min." },
       { id: "u2", text: "Spend 1 hour on analysis. For each wrong answer, write WHY you got it wrong: didn't know, confused two names, or misread the format.", link: { href: "/daily", label: "Mistake log" } },
       { id: "u3", text: "Chronology page: thinkers' books with years, amendments, committees. These are the cheapest marks in Paper 2.", link: { href: "/chronology", label: "Chronology" } },
       { id: "u4", text: "30 minutes of Paper 1 maths and DI: percentages, ratios, averages. One table set." },
@@ -39,9 +41,9 @@ const plan: Day[] = [
   {
     date: "2026-12-14",
     title: "Monday 14 Dec: finish the predicted set and clear mistakes",
-    goal: "Re-test what you saw on Saturday and shrink the mistake log.",
+    goal: "Finish the last predicted batch and shrink the mistake log.",
     tasks: [
-      { id: "m1", text: "Daily MCQ → 🎯 Dec 2026 predicted at 50 again. Today's batch mostly repeats Saturday's, so treat it as a re-test: aim for 45+. Then Paper 1, no maths at 50." },
+      { id: "m1", text: `Daily MCQ → 🎯 Dec 2026 predicted at 50 (batch 3). Saturday + Sunday + today together cover 150 of the ${PREDICTED_COUNT} predicted questions. Then Paper 1, no maths at 50.` },
       { id: "m2", text: "Retry everything in the mistake log until it's under 20.", link: { href: "/daily", label: "Mistake log" } },
       { id: "m3", text: "Question Lab: re-read the tricks for statements, match-list and chronology formats. That's ~40% of Paper 2.", link: { href: "/question-lab", label: "Question Lab" } },
       { id: "m4", text: "Home page → Trap Notes. Read all 20 pairs once." },
@@ -149,12 +151,9 @@ export default function FinalSprintPage() {
   const daysLeft = today ? dayNumber(EXAM_DAY) - dayNumber(today) : null;
 
   return (
-    <main className="min-h-screen bg-slate-950 text-white p-6 md:p-10">
-      <Link href="/" className="text-sm text-purple-300 hover:underline">
-        ← Back to War Room
-      </Link>
+    <main className="min-h-screen bg-slate-950 text-white p-4 md:p-10">
 
-      <h1 className="text-4xl font-bold mt-4 mb-2">Final Sprint: to Wednesday 16 December</h1>
+      <h1 className="text-4xl font-bold mb-2">Final Sprint: to Wednesday 16 December</h1>
       <p className="text-slate-400 mb-6 max-w-3xl">
         A catch-up plan for the last four days. It folds the missed mocks and the current-affairs
         sweep into the time that&apos;s left. Tick tasks off as you go; ticks are saved in this
@@ -179,7 +178,7 @@ export default function FinalSprintPage() {
           className="rounded-2xl border border-green-500/50 bg-green-500/10 p-5 hover:border-green-400 transition"
         >
           <p className="text-sm text-green-200">Start now</p>
-          <p className="text-xl font-bold mt-1">🎯 97 predicted questions →</p>
+          <p className="text-xl font-bold mt-1">🎯 {PREDICTED_COUNT} predicted questions →</p>
           <p className="text-xs text-slate-400 mt-1">Daily MCQ → &quot;Dec 2026 predicted&quot;, set size 50</p>
         </Link>
       </div>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 
 type Format = {
   name: string;
@@ -310,12 +309,9 @@ const sources = [
 
 export default function QuestionLabPage() {
   return (
-    <main className="min-h-screen bg-slate-950 text-white p-6 md:p-10">
-      <Link href="/" className="text-sm text-purple-300 hover:underline">
-        ← Back to War Room
-      </Link>
+    <main className="min-h-screen bg-slate-950 text-white p-4 md:p-10">
 
-      <h1 className="text-4xl font-bold mt-4 mb-2">Question Lab: How NTA Sets Pol Sci Paper 2</h1>
+      <h1 className="text-4xl font-bold mb-2">Question Lab: How NTA Sets Pol Sci Paper 2</h1>
       <p className="text-slate-400 mb-3 max-w-3xl">
         How NTA builds each type of question, and why the answer is often visible
         from the options alone.
