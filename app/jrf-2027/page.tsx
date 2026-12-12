@@ -247,6 +247,7 @@ const studyPlan = [
   "Nov weeks 1–2: Solve the last 8–10 PYQ papers unit-wise. Log every wrong answer into Trap Notes with the reason you got it wrong.",
   "Nov week 3 → Dec 7: Take 2–3 full timed mocks a week. Give each one about 2 hours of analysis.",
   "Late Nov: Current affairs sweep for 2026: amendments and bills, SC judgements, summits, appointments.",
+  "Fell behind? The Final Sprint page (/final-sprint) folds the missed mocks and current-affairs sweep into 12–16 December, with 97 new predicted questions in Daily MCQ.",
   "Dec 8 → exam: Use only the 30 Second Revision Sheet, One Question One Trigger, your Mistake Bank and the practice questions on this page. Learn nothing new.",
   "Daily non-negotiable: the Daily MCQ page on this site at 25 questions a day (50 on weekends), plus 10 extra Paper 1 questions (reasoning + DI), because Paper 1 is where marks are cheapest.",
 ];
@@ -271,7 +272,7 @@ export default function Jrf2027Page() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <Section title="🎯 Target and Score Plan" items={targetPlan} />
-        <Section title="🗓️ Plan to 14 December" items={studyPlan} />
+        <Section title="🗓️ Plan to the exam (your paper: 16 December)" items={studyPlan} />
       </div>
 
       <h2 className="text-3xl font-bold mt-10 mb-4">Review of Your Notes</h2>

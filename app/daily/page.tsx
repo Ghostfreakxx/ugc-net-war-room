@@ -6,6 +6,7 @@ import { morePaper1, morePaper2 } from "./bank-more";
 import { paper1Bank, paper2Bank, type MCQ } from "./questions";
 import { paper1Pyq } from "./bank-p1-pyq";
 import { officialJune2025 } from "./bank-official-2025";
+import { predictedDec2026 } from "./bank-dec2026";
 import {
   KEY_PREFIX,
   countStreak,
@@ -27,6 +28,10 @@ const PAPER1 = [...paper1Bank, ...morePaper1, ...paper1Pyq, ...OFFICIAL_P1];
 // Paper 1 without the arithmetic unit, for focused practice of the theory units.
 const PAPER1_NO_MATHS = PAPER1.filter((q) => q.unit !== "Mathematical Reasoning");
 const ALL_QUESTIONS = [...PAPER2, ...PAPER1];
+// Predicted-style questions for the Dec 2026 cycle get their own mode. They stay out of the
+// "all" rotation so switching modes never reshuffles a set already started today.
+const PREDICTED = predictedDec2026;
+const LOOKUP = [...ALL_QUESTIONS, ...PREDICTED];
 
 // Daily set sizes, split 60:40 between Paper 2 and Paper 1.
 const SET_SIZES = {
@@ -36,7 +41,7 @@ const SET_SIZES = {
 } as const;
 type SetSize = keyof typeof SET_SIZES;
 
-const EXAM_START = "2026-12-14";
+const EXAM_DAY = "2026-12-16";
 
 // ---------- deterministic daily selection ----------
 
@@ -90,7 +95,7 @@ function displayOptions(question: MCQ, day: number): DisplayOption[] {
 
 // ---------- page ----------
 
-type Mode = "all" | "pyq" | "p1";
+type Mode = "all" | "pyq" | "p1" | "pred";
 type DayAnswers = Record<string, number>;
 
 export default function DailyMcqPage() {
@@ -119,12 +124,14 @@ export default function DailyMcqPage() {
   const pastPaper = (q: MCQ) => q.source !== undefined;
   const split = SET_SIZES[size];
   const todaysSet =
-    mode === "pyq"
+    mode === "pred"
+      ? rotate(PREDICTED, size, day, 13)
+      : mode === "pyq"
       ? rotate(ALL_QUESTIONS.filter(pastPaper), size, day, 7)
       : mode === "p1"
         ? rotate(PAPER1_NO_MATHS, size, day, 11)
         : [...rotate(PAPER2, split.paper2, day, 2), ...rotate(PAPER1, split.paper1, day, 1)];
-  const daysToExam = dayNumber(EXAM_START) - day;
+  const daysToExam = dayNumber(EXAM_DAY) - day;
 
   const answeredCount = todaysSet.filter((q) => answers[q.id] !== undefined).length;
   const correctCount = todaysSet.filter((q) => {
@@ -138,7 +145,7 @@ export default function DailyMcqPage() {
   const tracker = lastNDays(today, 14);
   const allQuestions = ALL_QUESTIONS;
   const mistakeQuestions = mistakes
-    .map((id) => allQuestions.find((q) => q.id === id))
+    .map((id) => LOOKUP.find((q) => q.id === id))
     .filter((q): q is MCQ => q !== undefined);
 
   function pick(question: MCQ, optionIndex: number) {
@@ -184,12 +191,14 @@ export default function DailyMcqPage() {
       {daysToExam >= 0 && (
         <div className="rounded-2xl border border-fuchsia-500/40 bg-fuchsia-500/10 p-4 mb-6 max-w-3xl">
           <p className="text-fuchsia-200 font-semibold">
-            {daysToExam === 0 ? "Exam window starts today" : `${daysToExam} days to the exam window`} (14–19
-            December 2026)
+            {daysToExam === 0
+              ? "Exam day. You've got this."
+              : `${daysToExam} day${daysToExam === 1 ? "" : "s"} to your exam (Wednesday 16 December)`}
           </p>
           <p className="text-sm text-slate-300 mt-1">
-            Applications close 28 October 2026. Check your subject&apos;s exact date on the NTA
-            city slip.
+            Use the <span className="text-fuchsia-200">Dec 2026 predicted</span> set at 50 a day, then
+            clear the mistake log. Full plan on the{" "}
+            <Link href="/final-sprint" className="underline">Final Sprint</Link> page.
           </p>
         </div>
       )}
@@ -240,6 +249,9 @@ export default function DailyMcqPage() {
       </div>
 
       <div className="flex flex-wrap gap-3 mb-8">
+        <ModeButton active={mode === "pred"} onClick={() => setMode("pred")}>
+          🎯 Dec 2026 predicted ({PREDICTED.length})
+        </ModeButton>
         <ModeButton active={mode === "all"} onClick={() => setMode("all")}>
           All questions ({allQuestions.length})
         </ModeButton>
@@ -299,7 +311,9 @@ export default function DailyMcqPage() {
         the original options were not visible. <span className="text-sky-300">Past-paper topic</span>{" "}
         means the topic was confirmed as asked, but the question is written in NTA style.{" "}
         <span className="text-slate-300">Practice</span> means a question written in the PYQ
-        pattern, not taken from a paper. Your answers are saved only in this browser.
+        pattern, not taken from a paper. <span className="text-fuchsia-300">Dec 2026 predicted</span>{" "}
+        means a question built on a likely area or a 2024–26 event. These are educated guesses, not
+        leaked questions, and facts are as of mid-2026. Your answers are saved only in this browser.
       </p>
     </main>
   );
@@ -422,6 +436,9 @@ function ModeButton({
 }
 
 function SourceBadge({ question }: { question: MCQ }) {
+  if (question.id.startsWith("d26-")) {
+    return <span className="text-xs rounded-full bg-fuchsia-500/20 text-fuchsia-300 px-3 py-1">Dec 2026 predicted</span>;
+  }
   if (!question.source) {
     return <span className="text-xs rounded-full bg-slate-700/60 text-slate-300 px-3 py-1">Practice</span>;
   }
