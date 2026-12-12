@@ -305,7 +305,7 @@ export default function Home() {
   ];
 
   const predictionNotes = [
-    "Dec 2026 cycle (exam 14–19 Dec 2026) will likely keep the statement-based, match-list and chronology formats. Direct one-line memory questions keep shrinking.",
+    "Dec 2026 cycle (window 14–19 Dec 2026; your paper is on Wed 16 Dec) will likely keep the statement-based, match-list and chronology formats. Direct one-line memory questions keep shrinking.",
     "Political Theory and Indian Government will remain high-value areas.",
     "International Relations may include current global issues with theory-based framing.",
     "Research Methodology can appear indirectly through political analysis questions.",
@@ -376,6 +376,16 @@ export default function Home() {
               Daily revision for the December 2026 cycle
             </p>
           </div>
+
+          <a
+            href="/final-sprint"
+            className="block rounded-2xl border border-amber-400/60 bg-amber-500/10 p-5 mb-4 hover:border-amber-300 transition"
+          >
+            <p className="text-2xl font-bold">🏁 Final Sprint: exam on Wednesday 16 December</p>
+            <p className="text-amber-100 mt-1">
+              4-day catch-up plan, 97 new predicted questions and a last-minute fact sheet →
+            </p>
+          </a>
 
           <TodayBanner />
 
