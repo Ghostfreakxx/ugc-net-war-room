@@ -1,5 +1,8 @@
+import NotesBoard, { type NoteSection } from "../notes-board";
+import { paper2New } from "../notes-updates";
+
 export default function Paper2Page() {
-  const trapSections = [
+  const trapSections: NoteSection[] = [
     {
       title: "Constitutional Articles",
       items: [
@@ -16,7 +19,7 @@ export default function Paper2Page() {
         "Locke → Labour Theory of Property",
         "Lenin → Vanguard Party",
         "Gandhi → Bread Labour",
-        "Weber → Caste analysis in Indian society",
+        "Weber → Caste as a status group (The Religion of India)",
         "Lohia → Four-Pillar State",
       ],
     },
@@ -220,7 +223,7 @@ export default function Paper2Page() {
     "Excess Fluoride → Fluorosis",
     "Low Fluoride → Dental caries (optimal fluoride prevents caries)",
     "E-Waste Rules → 2016, replaced by E-Waste (Management) Rules 2022",
-    "Construction & Demolition Waste Rules → 2016",
+    "Construction & Demolition Waste Rules → 2016 (newer 2025 rules notified; check which year the question expects)",
     "Mission LiFE → Lifestyle for Environment",
     "Panchamrit → India's climate commitments",
     "Net Zero Target → 2070",
@@ -296,8 +299,11 @@ export default function Paper2Page() {
     "Golaknath (1967) → Parliament cannot amend Fundamental Rights",
     "Kesavananda Bharati (1973) → Basic Structure Doctrine",
     "Minerva Mills (1980) → Limited Amending Power",
-    "Indra Sawhney (1992) → Reservation Case",
+    "Indra Sawhney (1992) → OBC reservation upheld; 50% ceiling; creamy layer excluded",
     "Puttaswamy (2017) → Right to Privacy",
+    "In Re Article 370 (2023) → Abrogation upheld",
+    "ADR v UoI (2024) → Electoral Bonds struck down",
+    "Davinder Singh (2024) → Sub-classification of SCs allowed",
     "Navtej Johar (2018) → Section 377 struck down",
     "PUCL (2013) → NOTA",
     "Basic Structure → Cannot be destroyed by amendment",
@@ -332,8 +338,8 @@ export default function Paper2Page() {
     "Development Administration 1950s → Comparative Administration Group 1960 → Minnowbrook 1968 → NPM 1991",
     "Aggannasutta → Tagore → M.N. Roy → Lohia",
     "Dantwala 1978 → Hanumantha Rao 1984 → GVK Rao 1985 → L.M. Singhvi 1986 → Thungon 1988",
-    "A.K. Chanda → V.N. Kaul → Vinod Rai → G.C. Murmu",
-    "Girl Child 1990 → Disabled Persons 1991 → Environment 1992 → Poverty Eradication 1995 → Youth 1996",
+    "CAG → A.K. Chanda → V.N. Kaul → Vinod Rai → Rajiv Mehrishi → G.C. Murmu → K. Sanjay Murthy (since Nov 2024)",
+    "SAARC Years → Girl Child 1990 → Shelter 1991 → Environment 1992 → Disabled Persons 1993 → Youth 1994 → Poverty Eradication 1995 → Literacy 1996 (corrected order; verify against SAARC if asked)",
   ],
 },
 {
@@ -369,7 +375,11 @@ export default function Paper2Page() {
     "91st Amendment 2003 → Limited size of Council of Ministers",
     "101st Amendment 2016 → GST",
     "103rd Amendment 2019 → EWS reservation",
-    "106th Amendment 2023 → Women reservation in Lok Sabha and State Assemblies",
+    "104th Amendment 2020 → SC/ST seats extended to 2030; Anglo-Indian nomination ended",
+    "105th Amendment 2021 → States can identify SEBCs again",
+    "106th Amendment 2023 → Women reservation in Lok Sabha and State Assemblies (after next delimitation)",
+    "129th Amendment Bill 2024 → One Nation One Election (Art 82A), pending with JPC",
+    "130th Amendment Bill 2025 → Removal of PM/CM/Minister after 30 days in custody, pending with JPC",
   ],
 },
 {
@@ -396,7 +406,7 @@ export default function Paper2Page() {
     "Plato → Theory of Justice",
     "Aristotle → Classification of Constitutions",
     "Aristotle → Man is a Political Animal",
-    "Machiavelli → Reason of State",
+    "Machiavelli → Statecraft separated from morality (the term 'reason of state' was coined later by Botero, 1589)",
     "Hobbes → Leviathan",
     "Hobbes → No Right to Rebellion",
     "Locke → Natural Rights",
@@ -857,7 +867,7 @@ export default function Paper2Page() {
     "Panchamrit → India's COP26 Climate Commitments",
     "Net Zero Target → 2070",
     "E-Waste Management Rules → 2016, replaced by 2022 Rules",
-    "Construction and Demolition Waste Rules → 2016",
+    "Construction and Demolition Waste Rules → 2016 (newer 2025 rules notified)",
     "Ozone Layer → Absorbs UV Radiation",
     "Montreal Protocol → Ozone Protection",
     "Kyoto Protocol → Greenhouse Gas Reduction",
@@ -1495,39 +1505,11 @@ export default function Paper2Page() {
 },
 
 ];
- return (
-    <main className="min-h-screen bg-slate-950 text-white p-4 md:p-10">
-      <h1 className="text-3xl font-bold text-purple-300">
-        UGC NET Paper 2
-      </h1>
-
-      <p className="mt-4 text-slate-300">
-        Political Science bypass notes for fast revision before exam.
-      </p>
-
-      <div className="mt-8 space-y-6">
-        {trapSections.map((section) => (
-          <section
-            key={section.title}
-            className="rounded-2xl border border-slate-700 bg-slate-900 p-5"
-          >
-            <h2 className="text-xl font-bold text-yellow-300 mb-4">
-              {section.title}
-            </h2>
-
-            <div className="space-y-2">
-              {section.items.map((item) => (
-                <div
-                  key={item}
-                  className="rounded-lg bg-slate-800 px-4 py-3 text-slate-200"
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
-    </main>
+  return (
+    <NotesBoard
+      title="Paper 2: Political Science Notes"
+      subtitle="New 2024–26 updates and the missing units are marked NEW, at the top. Older revision sheets follow. Search anything, or jump to a section."
+      sections={[...paper2New, ...trapSections]}
+    />
   );
 }

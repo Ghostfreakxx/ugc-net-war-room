@@ -1,25 +1,19 @@
-export default function ChronologyPage() {
-  return (
-    <main className="min-h-screen bg-slate-950 text-white p-4 md:p-10">
-      <h1 className="text-4xl font-bold mb-2">Chronology Notes</h1>
-      <p className="text-slate-400 mb-8">
-        High-memory order-based facts for UGC NET Political Science.
-      </p>
+import NotesBoard, { type NoteSection } from "../notes-board";
+import { chronologyNew } from "../notes-updates";
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Section
-          title="Feminism Waves"
-          items={[
+const sections: NoteSection[] = [
+  {
+    title: "Feminism Waves",
+    items: [
             "First Wave: Legal rights, voting rights, property rights.",
             "Second Wave: Equality at workplace, family, sexuality, patriarchy.",
             "Third Wave: Diversity, identity, race, class, intersectionality.",
-            "Fourth Wave: Digital feminism, online activism, #MeToo movement.",
-          ]}
-        />
-
-        <Section
-          title="Western Political Thought Timeline"
-          items={[
+            "Fourth Wave: Digital feminism, online activism, #MeToo movement."
+    ],
+  },
+  {
+    title: "Western Political Thought Timeline",
+    items: [
             "Plato: Ideal state, justice, philosopher king.",
             "Aristotle: State as natural, constitutionalism, classification of governments.",
             "Machiavelli: Power politics, realism, statecraft.",
@@ -30,13 +24,12 @@ export default function ChronologyPage() {
             "Marx: Class struggle, historical materialism.",
             "Gramsci: Hegemony and civil society.",
             "Rawls: Justice as fairness.",
-            "Nozick: Minimal state and entitlement theory.",
-          ]}
-        />
-
-        <Section
-          title="Indian Constitutional Cases"
-          items={[
+            "Nozick: Minimal state and entitlement theory."
+    ],
+  },
+  {
+    title: "Indian Constitutional Cases",
+    items: [
             "1951: Shankari Prasad case.",
             "1965: Sajjan Singh case.",
             "1967: Golaknath case.",
@@ -44,12 +37,15 @@ export default function ChronologyPage() {
             "1975: Indira Gandhi vs Raj Narain.",
             "1980: Minerva Mills case.",
             "1994: S. R. Bommai case on federalism and Article 356.",
-          ]}
-        />
-
-        <Section
-          title="Important Constitutional Amendments"
-          items={[
+            "2017: Puttaswamy (privacy).",
+            "2023: In Re Article 370 (abrogation upheld).",
+            "2024: Electoral Bonds struck down; Davinder Singh (SC sub-classification).",
+            "2025: TN v Governor (Apr); Presidential Reference opinion (Nov)."
+    ],
+  },
+  {
+    title: "Important Constitutional Amendments",
+    items: [
             "1st Amendment: 1951, reasonable restrictions and land reform protection.",
             "42nd Amendment: 1976, called mini Constitution.",
             "44th Amendment: 1978, restored civil liberties after Emergency.",
@@ -59,13 +55,15 @@ export default function ChronologyPage() {
             "74th Amendment: Urban local bodies.",
             "86th Amendment: Right to education.",
             "101st Amendment: GST.",
-            "103rd Amendment: EWS reservation.",
-          ]}
-        />
-
-        <Section
-          title="Indian Political Thinkers"
-          items={[
+            "103rd Amendment: EWS reservation (2019).",
+            "104th Amendment: 2020, SC/ST seats to 2030; Anglo-Indian nomination ended.",
+            "105th Amendment: 2021, states identify SEBCs.",
+            "106th Amendment: 2023, one-third seats for women."
+    ],
+  },
+  {
+    title: "Indian Political Thinkers",
+    items: [
             "Raja Ram Mohan Roy: Liberal reform, social reform.",
             "Dayanand Saraswati: Revivalism and Arya Samaj.",
             "Vivekananda: Spiritual nationalism.",
@@ -73,26 +71,24 @@ export default function ChronologyPage() {
             "Ambedkar: Social justice, annihilation of caste, constitutionalism.",
             "Nehru: Democratic socialism, secularism, planning.",
             "Lohia: Socialism and anti-Congressism.",
-            "Jayaprakash Narayan: Total revolution.",
-          ]}
-        />
-
-        <Section
-          title="International Relations Theory Order"
-          items={[
+            "Jayaprakash Narayan: Total revolution."
+    ],
+  },
+  {
+    title: "International Relations Theory Order",
+    items: [
             "Classical Realism: Morgenthau, power and human nature.",
             "Neo-realism: Kenneth Waltz, structure and anarchy.",
             "Liberalism: Cooperation, institutions, interdependence.",
             "Neo-liberal Institutionalism: Keohane and Nye.",
             "Constructivism: Wendt, identity and ideas.",
             "Dependency Theory: Underdevelopment caused by unequal global structure.",
-            "World System Theory: Wallerstein, core, semi-periphery, periphery.",
-          ]}
-        />
-
-       <Section
-  title="Paper 1 Research Methodology Traps"
-  items={[
+            "World System Theory: Wallerstein, core, semi-periphery, periphery."
+    ],
+  },
+  {
+    title: "Paper 1 Research Methodology Traps",
+    items: [
     "Research Problem: The first serious step. It decides what the study is about.",
     "Literature Review: Used to find research gaps, not just to collect definitions.",
     "Hypothesis: A tentative statement to be tested. It is not the final conclusion.",
@@ -102,13 +98,12 @@ export default function ChronologyPage() {
     "Validity: Whether the tool measures what it is supposed to measure.",
     "Reliability: Whether the result remains consistent when repeated.",
     "Sampling: Selecting a smaller group from a larger population.",
-    "Research Ethics: Consent, privacy, honesty, no plagiarism, and no manipulation of data.",
-  ]}
-/>
-
-<Section
-  title="Paper 1 Teaching Aptitude Traps"
-  items={[
+    "Research Ethics: Consent, privacy, honesty, no plagiarism, and no manipulation of data."
+    ],
+  },
+  {
+    title: "Paper 1 Teaching Aptitude Traps",
+    items: [
     "Formative Evaluation: Done during the learning process to improve teaching and learning.",
     "Summative Evaluation: Done at the end of a course, unit, or semester.",
     "Diagnostic Evaluation: Used to identify learning problems and weaknesses.",
@@ -118,13 +113,12 @@ export default function ChronologyPage() {
     "Micro Teaching: Small teaching practice using one skill at a time.",
     "Bloom’s Taxonomy Order: Remember, Understand, Apply, Analyze, Evaluate, Create.",
     "Teaching Aid: Any material or tool used to make learning easier.",
-    "Feedback: Information given to improve performance. It is not the same as final marks.",
-  ]}
-/>
-
-<Section
-  title="Paper 1 ICT Traps"
-  items={[
+    "Feedback: Information given to improve performance. It is not the same as final marks."
+    ],
+  },
+  {
+    title: "Paper 1 ICT Traps",
+    items: [
     "RAM: Temporary memory. Data is lost when power is off.",
     "ROM: Permanent memory. Used to store essential instructions.",
     "Hardware: Physical parts of a computer like keyboard, monitor, CPU, and mouse.",
@@ -139,26 +133,17 @@ export default function ChronologyPage() {
     "Phishing: Fraud attempt using fake links, messages, or websites to steal information.",
     "Firewall: Security system that monitors and controls network traffic.",
     "Cloud Storage: Saving data on internet-based servers instead of only on a local device.",
-    "E-mail Trap: CC is visible to all recipients. BCC hides recipients from each other.",
-  ]}
-/>
-      </div>
-    </main>
-  );
-}
+    "E-mail Trap: CC is visible to all recipients. BCC hides recipients from each other."
+    ],
+  },
+];
 
-function Section({ title, items }: { title: string; items: string[] }) {
+export default function ChronologyPage() {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
-      <h2 className="text-2xl font-bold mb-4 text-purple-300">{title}</h2>
-      <div className="space-y-3">
-        {items.map((item, index) => (
-          <div key={item} className="rounded-xl bg-slate-950 p-4">
-            <span className="text-purple-300 font-bold mr-2">{index + 1}.</span>
-            <span className="text-slate-200">{item}</span>
-          </div>
-        ))}
-      </div>
-    </div>
+    <NotesBoard
+      title="Chronology Notes"
+      subtitle="Order-based facts: NTA loves ‘arrange in order’ questions. New chains up to 2025 are marked NEW, at the top."
+      sections={[...chronologyNew, ...sections]}
+    />
   );
 }
