@@ -1,4 +1,6 @@
 
+import QuestionText from "../daily/question-text";
+
 type Format = {
   name: string;
   share: string;
@@ -358,7 +360,9 @@ export default function QuestionLabPage() {
         {worked.map((w) => (
           <div key={w.title} className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
             <h3 className="text-xl font-bold text-purple-300 mb-3">{w.title}</h3>
-            <p className="text-slate-200 mb-3">{w.question}</p>
+            <div className="mb-3">
+              <QuestionText text={w.question} />
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
               {w.options.map((o) => (
                 <div key={o} className="rounded-lg bg-slate-950 px-3 py-2 text-sm text-slate-300">
