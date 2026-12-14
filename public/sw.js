@@ -1,5 +1,5 @@
 // UGC NET War Room service worker: makes the app installable and usable offline.
-const CACHE = "war-room-v9";
+const CACHE = "war-room-v10";
 const PRECACHE = ["/", "/daily", "/paper1", "/paper2", "/chronology", "/question-lab", "/jrf-2027", "/final-sprint", "/setter-mock"];
 
 self.addEventListener("install", (event) => {
