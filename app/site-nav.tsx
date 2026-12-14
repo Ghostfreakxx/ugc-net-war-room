@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/", label: "🏠 Home" },
   { href: "/final-sprint", label: "🏁 Final Sprint" },
   { href: "/daily", label: "✅ Daily MCQ" },
+  { href: "/setter-mock", label: "📝 Setter's Paper" },
   { href: "/paper1", label: "🧠 Paper 1" },
   { href: "/paper2", label: "📚 Paper 2" },
   { href: "/chronology", label: "⏳ Chronology" },
