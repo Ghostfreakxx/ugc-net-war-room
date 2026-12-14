@@ -394,7 +394,9 @@ export default function Home() {
           <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4 mb-8">
             <Tile href="/final-sprint" icon="🏁" title="Final Sprint" sub="Plan to 16 Dec" accent />
             <Tile href="/daily" icon="✅" title="Daily MCQ" sub="Incl. predicted set" accent />
-            <Tile href="/setter-mock" icon="📝" title="Setter's Paper" sub="Full 100-Q Paper 2 mock" accent />
+            <Tile href="/setter-mock" icon="📝" title="Setter's Paper 2" sub="Full 100-Q Paper 2 mock" accent />
+            <Tile href="/setter-paper-1" icon="📝" title="Setter's Paper 1" sub="50 Qs on the Dec 2026 shift pattern" accent />
+            <Tile href="/maths" icon="➗" title="Maths Shortcuts" sub="10 tricks for the weak-at-maths" accent />
             <Tile href="/paper1" icon="🧠" title="Paper 1" sub="Teaching & research aptitude" />
             <Tile href="/paper2" icon="📚" title="Paper 2" sub="Political Science notes" />
             <Tile href="/chronology" icon="⏳" title="Chronology" sub="Order-based facts" />

@@ -48,6 +48,7 @@ const plan: Day[] = [
       { id: "m3", text: "Question Lab: re-read the tricks for statements, match-list and chronology formats. That's ~40% of Paper 2.", link: { href: "/question-lab", label: "Question Lab" } },
       { id: "m4", text: "Home page → Trap Notes. Read all 20 pairs once." },
       { id: "m5", text: "Do the Setter's Paper: 100 new Paper 2 questions, no timer. Each answer and setter's note shows as you tap; read every note you got wrong.", link: { href: "/setter-mock", label: "Setter's Paper" } },
+      { id: "m6", text: "Paper 1: read Maths Shortcuts (10 tricks, ~45 min), then do the Paper 1 Setter's Paper (50 Qs on the Dec 2026 shift pattern) and the 📺 analysis-video set in Daily MCQ.", link: { href: "/maths", label: "Maths Shortcuts" } },
     ],
   },
   {
@@ -57,6 +58,7 @@ const plan: Day[] = [
     tasks: [
       { id: "t1", text: "Mistake log to zero (or as close as you can get)." },
       { id: "t2", text: "Read the Last-minute fact sheet below twice: morning and evening." },
+      { id: "t6", text: "Maths: re-read only the 'shortcut' boxes on the Maths Shortcuts page. Don't learn new maths today.", link: { href: "/maths", label: "Maths Shortcuts" } },
       { id: "t3", text: "Check July–December 2026 news yourself: new CJI/CEC/ministers, the BRICS summit India hosts, new amendments or Acts, COP31. This site's facts stop at mid-2026." },
       { id: "t4", text: "Pack: admit card (printed), original photo ID, a passport photo if your admit card asks for one, a transparent water bottle. Check the reporting time and centre address." },
       { id: "t5", text: "Stop studying by 9 pm. Sleep by 10:30." },
