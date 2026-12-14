@@ -319,7 +319,8 @@ export default function Home() {
     "Do not depend only on coaching mocks. PYQs must be converted into memory notes and trap notes.",
     "Your safest strategy is concept clarity plus elimination method, not blind memorization.",
     "Constitutional changes since 2024 are prime statement-question material: One Nation One Election (129th Bill), 130th Amendment Bill, Governor's assent, delimitation after Census 2027.",
-    "India's Foreign Policy is your thinnest unit in these notes. Operation Sindoor, the Indus Waters Treaty, BRICS 2026 and MAHASAGAR are likely hooks.",
+    "India's Foreign Policy now has a full unit in Paper 2 notes (marked NEW). Likely hooks: Operation Sindoor, the Indus Waters Treaty, BRICS 2026 (India chairs) and MAHASAGAR.",
+    "Last 48 hours: Paper 2 → tap 'Only 2024–26 updates' and read every NEW section once. That is where the notes were weakest.",
   ];
 
   const units = ["All", ...Array.from(new Set(pyqNotes.map((note) => note.unit)))];
