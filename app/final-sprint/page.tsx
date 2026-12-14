@@ -48,6 +48,7 @@ const plan: Day[] = [
       { id: "m3", text: "Question Lab: re-read the tricks for statements, match-list and chronology formats. That's ~40% of Paper 2.", link: { href: "/question-lab", label: "Question Lab" } },
       { id: "m4", text: "Home page → Trap Notes. Read all 20 pairs once." },
       { id: "m5", text: "Do the Setter's Paper: 100 new Paper 2 questions, no timer. Each answer and setter's note shows as you tap; read every note you got wrong.", link: { href: "/setter-mock", label: "Setter's Paper" } },
+      { id: "m7", text: "FIRST: the real 14 Dec 2026 Shift 1 Paper 1 (memory-based, 46 Qs). Read the 'what this shift tells you' box — DI + maths were 18 of 46 questions.", link: { href: "/real-14-dec", label: "Real 14 Dec paper" } },
       { id: "m6", text: "Paper 1: read Maths Shortcuts (10 tricks, ~45 min), then do the Paper 1 Setter's Paper (50 Qs on the Dec 2026 shift pattern) and the 📺 analysis-video set in Daily MCQ.", link: { href: "/maths", label: "Maths Shortcuts" } },
     ],
   },
