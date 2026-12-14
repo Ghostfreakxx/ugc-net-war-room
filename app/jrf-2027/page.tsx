@@ -1,4 +1,5 @@
 import Link from "next/link";
+import QuestionText from "../daily/question-text";
 
 type Tier = "Very Likely" | "Likely" | "Watch";
 
@@ -306,7 +307,9 @@ export default function Jrf2027Page() {
             <p className="text-xs uppercase tracking-wide text-purple-300 font-semibold">
               Q{index + 1} • {q.format}
             </p>
-            <p className="mt-2 text-slate-200 leading-relaxed">{q.question}</p>
+            <div className="mt-2">
+              <QuestionText text={q.question} />
+            </div>
             <details className="mt-3">
               <summary className="cursor-pointer text-green-300 font-semibold">Show answer</summary>
               <p className="mt-2 text-slate-300">{q.answer}</p>

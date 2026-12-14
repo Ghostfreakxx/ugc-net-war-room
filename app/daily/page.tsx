@@ -7,6 +7,7 @@ import { paper1Bank, paper2Bank, type MCQ } from "./questions";
 import { paper1Pyq } from "./bank-p1-pyq";
 import { officialJune2025 } from "./bank-official-2025";
 import { predictedDec2026 } from "./bank-dec2026";
+import QuestionText from "./question-text";
 import {
   KEY_PREFIX,
   countStreak,
@@ -480,7 +481,9 @@ function QuestionCard({
         <SourceBadge question={question} />
       </div>
 
-      <p className="text-slate-100 leading-relaxed mb-4 whitespace-pre-line">{question.question}</p>
+      <div className="mb-4">
+        <QuestionText text={question.question} />
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
         {options.map((option, index) => {
