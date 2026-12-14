@@ -1,22 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { SETTER_UNITS, setterPaper } from "../daily/bank-setter";
 import QuestionText from "../daily/question-text";
 import type { MCQ } from "../daily/questions";
 import { KEY_PREFIX, parse, readKey, subscribe, todayKey, useStoredValue, writeKey, type MistakeLog } from "../daily/progress";
 
 // A full Paper 2 mock set "as the paper setter would": 100 questions, 10 per unit,
-// timed, scored only on submit, with a unit-wise breakdown and a setter's note on
-// every question. Wrong answers go into the Daily MCQ mistake log.
+// untimed (last-minute revision), with the answer and setter's note shown as soon as
+// an option is picked, a unit-wise breakdown, and wrong answers sent to the Daily MCQ
+// mistake log.
 
-const DURATION_MIN = 120; // Paper 2's share of the 3-hour combined session
 const K = {
   answers: `${KEY_PREFIX}setter:answers`,
-  start: `${KEY_PREFIX}setter:start`,
   done: `${KEY_PREFIX}setter:submitted`,
+  logged: `${KEY_PREFIX}setter:logged`,
 };
+
+function logMistakes(ids: string[]) {
+  const already = new Set(parse<string[]>(readKey(K.logged), []));
+  const fresh = ids.filter((id) => !already.has(id));
+  if (!fresh.length) return;
+  const mistakes = parse<string[]>(readKey(`${KEY_PREFIX}mistakes`), []);
+  writeKey(`${KEY_PREFIX}mistakes`, JSON.stringify(Array.from(new Set([...fresh, ...mistakes]))));
+  const log = parse<MistakeLog>(readKey(`${KEY_PREFIX}mistakeLog`), {});
+  const today = todayKey();
+  fresh.forEach((id) => {
+    log[id] = { wrong: (log[id]?.wrong ?? 0) + 1, last: today };
+  });
+  writeKey(`${KEY_PREFIX}mistakeLog`, JSON.stringify(log));
+  writeKey(K.logged, JSON.stringify([...already, ...fresh]));
+}
 
 // Deterministic, balanced answer positions so the key isn't skewed to one option.
 function seeded(seed: number) {
@@ -47,28 +62,10 @@ const PAPER: Shown[] = setterPaper.map((q, i) => {
   return { q, options, correct: target };
 });
 
-function fmt(ms: number) {
-  const s = Math.max(0, Math.floor(ms / 1000));
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = s % 60;
-  return `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
-}
-
 export default function SetterMockPage() {
   const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
   const answers = parse<Record<string, number>>(useStoredValue(K.answers), {});
-  const start = parse<number | null>(useStoredValue(K.start), null);
   const submitted = parse<boolean>(useStoredValue(K.done), false);
-  const [now, setNow] = useState(() => Date.now());
-
-  useEffect(() => {
-    if (!start || submitted) return;
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, [start, submitted]);
-
-  const remaining = start ? start + DURATION_MIN * 60_000 - now : DURATION_MIN * 60_000;
   const answered = Object.keys(answers).length;
 
   function submit() {
@@ -76,32 +73,22 @@ export default function SetterMockPage() {
     const wrongIds = PAPER.filter(({ q, correct }) => answers[q.id] !== undefined && answers[q.id] !== correct).map(
       ({ q }) => q.id,
     );
-    const mistakes = parse<string[]>(readKey(`${KEY_PREFIX}mistakes`), []);
-    writeKey(`${KEY_PREFIX}mistakes`, JSON.stringify(Array.from(new Set([...wrongIds, ...mistakes]))));
-    const log = parse<MistakeLog>(readKey(`${KEY_PREFIX}mistakeLog`), {});
-    const today = todayKey();
-    wrongIds.forEach((id) => {
-      log[id] = { wrong: (log[id]?.wrong ?? 0) + 1, last: today };
-    });
-    writeKey(`${KEY_PREFIX}mistakeLog`, JSON.stringify(log));
+    logMistakes(wrongIds);
     writeKey(K.done, "true");
   }
 
-  // Auto-submit when time runs out.
-  useEffect(() => {
-    if (start && !submitted && remaining <= 0) submit();
-  });
-
-  function choose(id: string, index: number) {
-    if (submitted) return;
+  // One tap per question: the answer and setter's note show at once.
+  function choose(id: string, index: number, correct: number) {
+    if (submitted || answers[id] !== undefined) return;
     writeKey(K.answers, JSON.stringify({ ...answers, [id]: index }));
+    if (index !== correct) logMistakes([id]);
   }
 
   function reset() {
     if (!window.confirm("Clear your answers and start the paper again?")) return;
     writeKey(K.answers, "{}");
-    writeKey(K.start, "null");
     writeKey(K.done, "false");
+    writeKey(K.logged, "[]");
     window.scrollTo(0, 0);
   }
 
@@ -117,51 +104,30 @@ export default function SetterMockPage() {
       <p className="text-slate-400 mb-4 max-w-3xl">
         A full Paper 2 written the way an NTA paper setter would build it: 100 new questions, exactly
         10 from each of the 10 syllabus units, in NTA&apos;s format mix (40 direct, 20 match, 20
-        statements, 10 chronology, 10 assertion–reason). The answer is shown only after you submit,
-        with a setter&apos;s note on what each question tests and the trap it sets.
+        statements, 10 chronology, 10 assertion–reason). No timer: tap an option and the answer
+        shows at once, with a setter&apos;s note on what the question tests and the trap it sets.
+        Wrong answers go straight into your Daily MCQ mistake log. Tap “See my score” at any point
+        for your unit-wise result.
       </p>
 
-      {!start && !submitted && (
-        <div className="rounded-2xl border border-fuchsia-500/50 bg-fuchsia-500/10 p-5 mb-6 max-w-3xl space-y-2">
-          <p className="font-semibold text-fuchsia-200">Before you start</p>
-          <ul className="list-disc ml-5 text-slate-200 space-y-1">
-            <li>Time: {DURATION_MIN} minutes (Paper 2&apos;s share of the 3-hour session). The timer keeps running if you leave the page.</li>
-            <li>No negative marking: answer every question. You can change answers until you submit.</li>
-            <li>2 marks per question. JRF target from the JRF page: 67+ correct (134/200).</li>
-            <li>Wrong answers go into your Daily MCQ mistake log after you submit.</li>
-          </ul>
-          <button
-            type="button"
-            onClick={() => writeKey(K.start, JSON.stringify(Date.now()))}
-            className="mt-2 rounded-xl bg-fuchsia-600 px-5 py-3 font-semibold hover:bg-fuchsia-500"
-          >
-            Start the paper ▶
-          </button>
-        </div>
-      )}
-
-      {(start || submitted) && (
         <div
           className="sticky z-40 mb-6 rounded-2xl border border-slate-700 bg-slate-900/95 backdrop-blur p-3 flex flex-wrap items-center gap-3"
           style={{ top: "calc(env(safe-area-inset-top) + 58px)" }}
         >
           {!submitted ? (
             <>
-              <span className={`font-mono text-lg font-bold ${remaining < 10 * 60_000 ? "text-red-300" : "text-white"}`}>
-                ⏱ {fmt(remaining)}
-              </span>
-              <span className="text-slate-300 text-sm">
-                Answered {answered}/100
+              <span className="text-slate-200 text-sm font-semibold">
+                Done {answered}/100 · {score} correct
               </span>
               <button
                 type="button"
                 onClick={() => {
                   const left = 100 - answered;
-                  if (window.confirm(left > 0 ? `${left} questions are still blank. Submit anyway?` : "Submit the paper?")) submit();
+                  if (left === 0 || window.confirm(`${left} questions are still blank. See your score anyway?`)) submit();
                 }}
                 className="ml-auto rounded-xl bg-green-600 px-4 py-2 font-semibold hover:bg-green-500"
               >
-                Submit
+                See my score
               </button>
             </>
           ) : (
@@ -175,11 +141,9 @@ export default function SetterMockPage() {
             </>
           )}
         </div>
-      )}
 
       {submitted && <Results answers={answers} score={score} />}
 
-      {(start || submitted) && (
         <>
           <details className="mb-6 rounded-2xl border border-slate-800 bg-slate-900/70 p-4" open={!submitted}>
             <summary className="cursor-pointer text-sm text-purple-300 select-none">Question palette</summary>
@@ -187,8 +151,8 @@ export default function SetterMockPage() {
               {PAPER.map(({ q, correct }, i) => {
                 const picked = answers[q.id];
                 let style = "bg-slate-800 text-slate-400";
-                if (submitted) style = picked === correct ? "bg-green-600 text-white" : picked === undefined ? "bg-slate-700 text-slate-300" : "bg-red-600 text-white";
-                else if (picked !== undefined) style = "bg-fuchsia-600 text-white";
+                if (picked !== undefined) style = picked === correct ? "bg-green-600 text-white" : "bg-red-600 text-white";
+                else if (submitted) style = "bg-slate-700 text-slate-300";
                 return (
                   <a key={q.id} href={`#q${i + 1}`} className={`aspect-square rounded-md flex items-center justify-center text-xs font-semibold ${style}`}>
                     {i + 1}
@@ -218,17 +182,17 @@ export default function SetterMockPage() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                       {options.map((text, k) => {
+                        const shown = submitted || picked !== undefined;
                         let style = "border-slate-700 bg-slate-950 hover:border-fuchsia-500";
-                        if (!submitted && picked === k) style = "border-fuchsia-500 bg-fuchsia-500/15";
-                        if (submitted && k === correct) style = "border-green-500 bg-green-500/15";
-                        else if (submitted && k === picked) style = "border-red-500 bg-red-500/15";
-                        else if (submitted) style = "border-slate-800 bg-slate-950 opacity-60";
+                        if (shown && k === correct) style = "border-green-500 bg-green-500/15";
+                        else if (shown && k === picked) style = "border-red-500 bg-red-500/15";
+                        else if (shown) style = "border-slate-800 bg-slate-950 opacity-60";
                         return (
                           <button
                             key={k}
                             type="button"
-                            disabled={submitted}
-                            onClick={() => choose(q.id, k)}
+                            disabled={shown}
+                            onClick={() => choose(q.id, k, correct)}
                             className={`text-left rounded-xl border px-4 py-3 transition ${style}`}
                           >
                             <span className="font-bold text-purple-300 mr-2">({k + 1})</span>
@@ -237,7 +201,7 @@ export default function SetterMockPage() {
                         );
                       })}
                     </div>
-                    {submitted && (
+                    {(submitted || picked !== undefined) && (
                       <div className="mt-4 rounded-xl bg-slate-950 p-4">
                         <p className={`font-semibold ${picked === correct ? "text-green-300" : picked === undefined ? "text-slate-300" : "text-red-300"}`}>
                           {picked === correct ? "Correct" : picked === undefined ? `Not answered · answer (${correct + 1})` : `Wrong · answer (${correct + 1})`}
@@ -256,15 +220,14 @@ export default function SetterMockPage() {
               type="button"
               onClick={() => {
                 const left = 100 - answered;
-                if (window.confirm(left > 0 ? `${left} questions are still blank. Submit anyway?` : "Submit the paper?")) submit();
+                if (left === 0 || window.confirm(`${left} questions are still blank. See your score anyway?`)) submit();
               }}
               className="mt-8 rounded-xl bg-green-600 px-6 py-3 font-semibold hover:bg-green-500"
             >
-              Submit paper
+              See my score
             </button>
           )}
         </>
-      )}
     </main>
   );
 }
