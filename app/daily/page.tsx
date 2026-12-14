@@ -7,6 +7,7 @@ import { paper1Bank, paper2Bank, type MCQ } from "./questions";
 import { paper1Pyq } from "./bank-p1-pyq";
 import { officialJune2025 } from "./bank-official-2025";
 import { predictedDec2026 } from "./bank-dec2026";
+import { setterPaper } from "./bank-setter";
 import QuestionText from "./question-text";
 import {
   KEY_PREFIX,
@@ -32,7 +33,7 @@ const ALL_QUESTIONS = [...PAPER2, ...PAPER1];
 // Predicted-style questions for the Dec 2026 cycle get their own mode. They stay out of the
 // "all" rotation so switching modes never reshuffles a set already started today.
 const PREDICTED = predictedDec2026;
-const LOOKUP = [...ALL_QUESTIONS, ...PREDICTED];
+const LOOKUP = [...ALL_QUESTIONS, ...PREDICTED, ...setterPaper];
 
 // Daily set sizes, split 60:40 between Paper 2 and Paper 1.
 const SET_SIZES = {
@@ -434,6 +435,9 @@ function ModeButton({
 }
 
 function SourceBadge({ question }: { question: MCQ }) {
+  if (question.id.startsWith("sm-")) {
+    return <span className="text-xs rounded-full bg-amber-500/20 text-amber-300 px-3 py-1">Setter&apos;s Paper</span>;
+  }
   if (question.id.startsWith("d26-")) {
     return <span className="text-xs rounded-full bg-fuchsia-500/20 text-fuchsia-300 px-3 py-1">Dec 2026 predicted</span>;
   }

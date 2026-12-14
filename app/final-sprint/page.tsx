@@ -47,6 +47,7 @@ const plan: Day[] = [
       { id: "m2", text: "Retry everything in the mistake log until it's under 20.", link: { href: "/daily", label: "Mistake log" } },
       { id: "m3", text: "Question Lab: re-read the tricks for statements, match-list and chronology formats. That's ~40% of Paper 2.", link: { href: "/question-lab", label: "Question Lab" } },
       { id: "m4", text: "Home page → Trap Notes. Read all 20 pairs once." },
+      { id: "m5", text: "Sit the Setter's Paper: 100 new Paper 2 questions, 2 hours, timed. Then read the setter's note on every question you got wrong.", link: { href: "/setter-mock", label: "Setter's Paper" } },
     ],
   },
   {
