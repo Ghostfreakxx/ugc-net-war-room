@@ -8,6 +8,8 @@ import { paper1Pyq } from "./bank-p1-pyq";
 import { officialJune2025 } from "./bank-official-2025";
 import { predictedDec2026 } from "./bank-dec2026";
 import { setterPaper } from "./bank-setter";
+import { setterPaperP1 } from "./bank-setter-p1";
+import { videoQuestions } from "./bank-video";
 import QuestionText from "./question-text";
 import {
   KEY_PREFIX,
@@ -33,7 +35,7 @@ const ALL_QUESTIONS = [...PAPER2, ...PAPER1];
 // Predicted-style questions for the Dec 2026 cycle get their own mode. They stay out of the
 // "all" rotation so switching modes never reshuffles a set already started today.
 const PREDICTED = predictedDec2026;
-const LOOKUP = [...ALL_QUESTIONS, ...PREDICTED, ...setterPaper];
+const LOOKUP = [...ALL_QUESTIONS, ...PREDICTED, ...setterPaper, ...setterPaperP1, ...videoQuestions];
 
 // Daily set sizes, split 60:40 between Paper 2 and Paper 1.
 const SET_SIZES = {
@@ -97,7 +99,7 @@ function displayOptions(question: MCQ, day: number): DisplayOption[] {
 
 // ---------- page ----------
 
-type Mode = "all" | "pyq" | "p1" | "pred";
+type Mode = "all" | "pyq" | "p1" | "pred" | "vid";
 type DayAnswers = Record<string, number>;
 
 export default function DailyMcqPage() {
@@ -126,7 +128,9 @@ export default function DailyMcqPage() {
   const pastPaper = (q: MCQ) => q.source !== undefined;
   const split = SET_SIZES[size];
   const todaysSet =
-    mode === "pred"
+    mode === "vid"
+      ? videoQuestions
+      : mode === "pred"
       ? rotate(PREDICTED, size, day, 13)
       : mode === "pyq"
       ? rotate(ALL_QUESTIONS.filter(pastPaper), size, day, 7)
@@ -250,6 +254,9 @@ export default function DailyMcqPage() {
       <div className="flex flex-wrap gap-3 mb-8">
         <ModeButton active={mode === "pred"} onClick={() => setMode("pred")}>
           🎯 Dec 2026 predicted ({PREDICTED.length})
+        </ModeButton>
+        <ModeButton active={mode === "vid"} onClick={() => setMode("vid")}>
+          📺 From the Dec 2026 analysis video ({videoQuestions.length})
         </ModeButton>
         <ModeButton active={mode === "all"} onClick={() => setMode("all")}>
           All questions ({allQuestions.length})
@@ -438,6 +445,12 @@ function SourceBadge({ question }: { question: MCQ }) {
   if (question.id.startsWith("sm-")) {
     return <span className="text-xs rounded-full bg-amber-500/20 text-amber-300 px-3 py-1">Setter&apos;s Paper</span>;
   }
+  if (question.id.startsWith("sp1-")) {
+    return <span className="text-xs rounded-full bg-amber-500/20 text-amber-300 px-3 py-1">Setter&apos;s Paper 1</span>;
+  }
+  if (question.id.startsWith("vid-")) {
+    return <span className="text-xs rounded-full bg-sky-500/20 text-sky-300 px-3 py-1">From analysis video</span>;
+  }
   if (question.id.startsWith("d26-")) {
     return <span className="text-xs rounded-full bg-fuchsia-500/20 text-fuchsia-300 px-3 py-1">Dec 2026 predicted</span>;
   }
@@ -515,7 +528,7 @@ function QuestionCard({
           <p className={`font-semibold ${gotItRight ? "text-green-300" : "text-red-300"}`}>
             {gotItRight ? "Correct" : "Not quite"}
           </p>
-          <p className="text-slate-300 mt-1">{question.explain}</p>
+          <p className="text-slate-300 mt-1 whitespace-pre-line">{question.explain}</p>
           {question.source && (
             <p className="text-xs text-slate-500 mt-2">Source: {question.source.label}</p>
           )}
