@@ -57,6 +57,7 @@ const plan: Day[] = [
     title: "Tuesday 15 Dec: revise only, nothing new",
     goal: "Learning new things now only causes confusion. Consolidate and rest.",
     tasks: [
+      { id: "t0", text: "⚡ Question Twins: read every row once, then turn on self-test and go through it again.", link: { href: "/twins", label: "Question Twins" } },
       { id: "t1", text: "Mistake log to zero (or as close as you can get)." },
       { id: "t2", text: "Read the Last-minute fact sheet below twice: morning and evening." },
       { id: "t6", text: "Maths: re-read only the 'shortcut' boxes on the Maths Shortcuts page. Don't learn new maths today.", link: { href: "/maths", label: "Maths Shortcuts" } },
