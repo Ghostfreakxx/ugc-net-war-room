@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "sources": [
+    {"id":"ugc-syllabi","title":"UGC updated syllabi, from June 2019","url":"https://www.ugcnetonline.in/syllabus-new.php","kind":"syllabus","authority":"official","note":"Paper 1 (00), Political Science (02). Recheck for syllabus changes before the 2027 cycle."},
+    {"id":"ugc-july-2018","title":"UGC July 2018 question papers","url":"https://www.ugcnetonline.in/question_papers_july2018.php","kind":"archive","authority":"official","note":"Paper I and II archive; questions and matching final keys still need a verified extraction."},
+    {"id":"ugc-june-2014","title":"UGC June 2014 question papers","url":"https://www.ugcnetonline.in/question_papers_june2014.php","kind":"archive","authority":"official","note":"Older three-paper pattern; do not mix unadjusted counts with current format."},
+    {"id":"nta-key-archive","title":"NTA final answer key archive","url":"https://ugcnet.nta.ac.in/AnswerKey.html","kind":"archive","authority":"official","note":"Final keys alone do not establish the question wording."},
+    {"id":"nta-jun-2025-002","title":"June 2025 Political Science final answer key","url":"https://ugcnet.nta.ac.in/images/UGC_JUNE_2025_FINALKEY/002.pdf","kind":"final-key","authority":"official","examDate":"2025-06-26","shift":"2","note":"Key located; question IDs must be paired with the paper before counting observations."},
+    {"id":"nta-dec-2024-002","title":"December 2024 Political Science final answer key","url":"https://ugcnet.nta.ac.in/images/KEY_PDF/002.PDF","kind":"final-key","authority":"official","examDate":"2025-01-06","shift":"2","note":"December cycle conducted January 2025; key located, pairing pending."},
+    {"id":"nta-dec-2023-002","title":"December 2023 final answer keys","url":"https://ugcnet.nta.ac.in/images/final-answer-key.pdf#page=45","kind":"final-key","authority":"official","examDate":"2023-12-11","shift":"1","note":"Political Science section; question paper pairing pending."}
+  ],
+  "observations": []
+}

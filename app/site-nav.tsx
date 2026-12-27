@@ -7,7 +7,8 @@ import { usePathname } from "next/navigation";
 // Padding respects the iPhone status bar when the app is installed to the home screen.
 const LINKS = [
   { href: "/", label: "🏠 Home" },
-  { href: "/final-sprint", label: "🏁 Final Sprint" },
+  { href: "/june-2027", label: "June 2027" },
+  { href: "/final-sprint", label: "🏁 Dec Sprint" },
   { href: "/daily", label: "✅ Daily MCQ" },
   { href: "/twins", label: "⚡ Question Twins" },
   { href: "/real-14-dec", label: "🔥 Real 14 Dec P1" },
@@ -17,7 +18,7 @@ const LINKS = [
   { href: "/paper1", label: "🧠 Paper 1" },
   { href: "/paper2", label: "📚 Paper 2" },
   { href: "/chronology", label: "⏳ Chronology" },
-  { href: "/jrf-2027", label: "🎯 JRF Predictions" },
+  { href: "/jrf-2027", label: "🎯 Dec Predictions" },
   { href: "/question-lab", label: "🔬 Question Lab" },
 ];
 
