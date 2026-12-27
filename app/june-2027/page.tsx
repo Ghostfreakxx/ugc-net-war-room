@@ -196,7 +196,7 @@ export default function JuneWarRoom() {
             <Heading>December 2026 archive</Heading>
             <p className="mt-2 text-sm text-slate-400">Original materials remain available; archived predictions are not June 2027 predictions. Legacy past-paper tags have not been independently reverified in this workspace.</p>
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">{Object.entries(archiveCounts).map(([label, value]) => <div key={label} className="rounded-lg border border-slate-800 p-3"><p className="text-xs text-slate-400">{label}</p><p className="mt-1 text-xl font-semibold">{value}</p></div>)}</div>
-            <div className="mt-4 flex flex-wrap gap-2"><Link className={secondary} href="/final-sprint">December sprint archive</Link><Link className={secondary} href="/setter-mock">Setter’s Paper 2</Link><Link className={secondary} href="/setter-paper-1">Setter’s Paper 1</Link><Link className={secondary} href="/twins">Question Twins</Link><Link className={secondary} href="/daily">Original daily practice</Link></div>
+            <div className="mt-4 flex flex-wrap gap-2"><Link className={secondary} href="/december-2026">Previous dashboard archive</Link><Link className={secondary} href="/final-sprint">December sprint archive</Link><Link className={secondary} href="/setter-mock">Setter’s Paper 2</Link><Link className={secondary} href="/setter-paper-1">Setter’s Paper 1</Link><Link className={secondary} href="/twins">Question Twins</Link><Link className={secondary} href="/daily">Original daily practice</Link></div>
           </Panel>
         </>}
         {tab === "Coworker" && <>
