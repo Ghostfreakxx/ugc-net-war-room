@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "UGC NET War Room",
+  title: "UGC NET War Room · Mission 250",
   description:
-    "Daily UGC NET Political Science prep: MCQs, PYQ notes, traps, chronology and JRF predictions.",
+    "June 2027 Political Science preparation: Mission 250, research coworker, evidence-led practice and maths academy.",
   applicationName: "NET War Room",
   appleWebApp: {
     capable: true,

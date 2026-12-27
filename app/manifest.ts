@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "UGC NET War Room",
     short_name: "NET War Room",
     description:
-      "Daily UGC NET Political Science prep: MCQs, PYQ notes, traps, chronology and JRF predictions.",
+      "June 2027 Political Science preparation: Mission 250, research coworker, evidence-led practice and maths academy.",
     start_url: "/",
     scope: "/",
     display: "standalone",

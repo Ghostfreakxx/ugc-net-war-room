@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation";
 // One sticky menu on every page, so there is always a way home and between sections.
 // Padding respects the iPhone status bar when the app is installed to the home screen.
 const LINKS = [
-  { href: "/", label: "🏠 Home" },
-  { href: "/june-2027", label: "June 2027" },
+  { href: "/", label: "Mission 250" },
+  { href: "/december-2026", label: "December archive" },
   { href: "/final-sprint", label: "🏁 Dec Sprint" },
   { href: "/daily", label: "✅ Daily MCQ" },
   { href: "/twins", label: "⚡ Question Twins" },
@@ -31,7 +31,7 @@ export default function SiteNav() {
     >
       <div className="flex gap-2 overflow-x-auto px-3 py-2 md:px-6 [scrollbar-width:none]">
         {LINKS.map((link) => {
-          const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+          const active = link.href === "/" ? (pathname === "/" || pathname === "/june-2027") : pathname.startsWith(link.href);
           return (
             <Link
               key={link.href}
