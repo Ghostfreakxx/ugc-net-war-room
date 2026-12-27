@@ -58,3 +58,20 @@ test("score derives from actual answer key, never stored correct flag", () => {
   const result = totalScore({...session,answers:{[session.ids[0]]:{picked:0,correct:false},[session.ids[1]]:{picked:3,correct:true}}},bank);
   assert.deepEqual(result,{answered:2,correct:1,marks:2,total:20});
 });
+
+import { validateFeed, readFeed } from "../app/june-2027/research-feed.ts";
+test("public feed rejects non-public schema fields, invalid timestamps and missing references", () => {
+  const base = validateDataset({version:1,sources:[],observations:[]});
+  const empty = {version:1,publishedAt:null,dataset:base,highlights:[]};
+  assert.deepEqual(readFeed(JSON.stringify(empty),base),empty);
+  const dataset = makeData(obs);
+  const feed = {version:1,publishedAt:"2026-12-28T04:30:00.000Z",dataset,highlights:[{title:"Fixture only",summary:"A source-linked fixture.",sourceIds:[dataset.sources[0].id]}]};
+  assert.equal(validateFeed(feed,base).dataset.observations.length,6);
+  assert.throws(()=>validateFeed({...feed,privateScores:[]},base),/Invalid research feed/);
+  assert.throws(()=>validateFeed({...feed,publishedAt:null},base),/Unpublished/);
+  assert.throws(()=>validateFeed({...feed,publishedAt:"2026-02-30T00:00:00.000Z"},base),/timestamp/);
+  assert.throws(()=>validateFeed({...feed,highlights:[{...feed.highlights[0],sourceIds:["missing"]}]},base),/references/);
+  assert.throws(()=>validateFeed({...feed,dataset:{...dataset,observations:[{...obs[0],selectedResponse:2}]}},base),/Unexpected observation/);
+  assert.throws(()=>validateFeed({...feed,dataset:{...dataset,sources:dataset.sources.map((s,i)=>i===0?{...s,privateId:"x"}:s)}},base),/Unexpected source/);
+  assert.throws(()=>validateFeed(feed,validateDataset({...dataset,sources:dataset.sources.map((s,i)=>i===0?{...s,title:"Conflict"}:s)})),/Conflicting source/);
+});
