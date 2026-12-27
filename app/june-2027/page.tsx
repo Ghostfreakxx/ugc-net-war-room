@@ -7,11 +7,14 @@ import { parse, useStoredValue, writeKey } from "../daily/progress";
 import { archive, archived, standalone } from "./archive";
 import { backtest, mergeDataset, rankTopics, validateDataset, type Dataset, type Paper } from "./evidence";
 import seedData from "./evidence-seed.json";
+import { useResearchFeed } from "./use-research-feed";
+import MathsAcademy from "./maths-academy";
+import { FEED_URL } from "./research-feed";
 import { makeSession, orderedOptions, totalScore, type Session, type StudyLog } from "./practice";
 
 const BASE = validateDataset(seedData);
 const PREFIX = "war-room:june-2027:v1:";
-const TABS = ["Overview", "Practice", "Sources", "Prediction lab"] as const;
+const TABS = ["Overview", "Coworker", "Practice", "Maths Academy", "Sources", "Prediction lab"] as const;
 type Tab = typeof TABS[number];
 const button = "rounded-lg px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 disabled:opacity-45 disabled:cursor-not-allowed";
 const secondary = button + " border border-slate-700 text-slate-200 hover:border-cyan-500 hover:text-white";
@@ -71,11 +74,13 @@ export default function JuneWarRoom() {
   const [size, setSize] = useState(10);
   const [mode, setMode] = useState<"mixed" | "1" | "2">("mixed");
   const [cursor, setCursor] = useState<number | null>(null);
+  const { feed, status: feedStatus, refresh } = useResearchFeed(BASE);
+  const publicDataset = useMemo(() => feed ? mergeDataset(BASE, feed.dataset) : BASE, [feed]);
   const dataRaw = useStoredValue(PREFIX + "evidence");
   const { dataset, dataError } = useMemo(() => {
-    try { return { dataset: dataRaw ? mergeDataset(BASE, validateDataset(JSON.parse(dataRaw))) : BASE, dataError: "" }; }
-    catch { return { dataset: BASE, dataError: "The saved local evidence could not be validated. The bundled source register is shown instead." }; }
-  }, [dataRaw]);
+    try { return { dataset: dataRaw ? mergeDataset(publicDataset, validateDataset(JSON.parse(dataRaw))) : publicDataset, dataError: "" }; }
+    catch { return { dataset: publicDataset, dataError: "Your local evidence conflicts with the public register or is invalid. Public evidence is shown; your local import has not been deleted." }; }
+  }, [dataRaw, publicDataset]);
   const log = parse<StudyLog>(useStoredValue(PREFIX + "study-log"), {}) || {};
   const session = parse<Session | null>(useStoredValue(PREFIX + "session"), null);
   const sessionQuestions = session?.ids?.map(id => standalone.find(q => q.id === id)).filter(q => q !== undefined) ?? [];
@@ -134,10 +139,10 @@ export default function JuneWarRoom() {
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">Evidence-led preparation. Build a stronger Paper 2 while keeping your Paper 1 revision consistent.</p>
           </div>
           <div className="shrink-0 rounded-xl border border-cyan-300/25 bg-cyan-300/5 px-4 py-3">
-            <p className="text-xs text-cyan-200">Preparation target</p><p className="text-2xl font-semibold tabular-nums">200 <span className="text-sm text-slate-400">/ 300</span></p>
+            <p className="text-xs text-cyan-200">Preparation target</p><p className="text-2xl font-semibold tabular-nums">220–250 <span className="text-sm text-slate-400">/ 300</span></p>
           </div>
         </header>
-        <nav aria-label="June War Room sections" className="mb-6 grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950/50 p-1 sm:grid-cols-4">
+        <nav aria-label="June War Room sections" className="mb-6 grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950/50 p-1 sm:grid-cols-3 lg:grid-cols-6">
           {TABS.map(t => <button type="button" key={t} aria-pressed={tab === t} onClick={() => { setTab(t); setNotice(""); }} className={button + (tab === t ? " bg-slate-700 text-white" : " text-slate-400 hover:text-white")}>{t}</button>)}
         </nav>
         {(notice || dataError) && <p role="status" className="mb-5 rounded-lg border border-amber-600/40 bg-amber-950/20 px-4 py-3 text-sm text-amber-200">{notice || dataError}</p>}
@@ -161,10 +166,19 @@ export default function JuneWarRoom() {
             </Panel>
             <Panel>
               <Heading>Research status</Heading>
+              <p className="mt-2 text-sm font-medium text-cyan-300">{feedStatus === "ready" ? (feed?.publishedAt ? "Public coworker feed connected" : "Feed connected · awaiting first verified batch") : feedStatus === "offline" ? "Public feed unavailable · using saved or bundled sources" : "Connecting to public research feed…"}</p>
               <p className="mt-2 text-sm leading-relaxed text-slate-400">{observations.length ? "Topic ranking uses only the dated, final-key-paired observations in your evidence file. Review provenance before trusting the result." : "The source register is ready. No extracted question has yet been admitted as final-key-paired evidence. Predictions are not scored until the research dataset has been populated."}</p>
-              <div className="mt-5 flex flex-wrap gap-2"><button className={secondary} onClick={() => setTab("Sources")}>Source register</button><button className={secondary} onClick={() => setTab("Prediction lab")}>Open prediction lab</button></div>
+              <div className="mt-5 flex flex-wrap gap-2"><button className={primary} onClick={() => setTab("Coworker")}>Coworker feed</button><button className={secondary} onClick={() => setTab("Sources")}>Source register</button><button className={secondary} onClick={() => setTab("Prediction lab")}>Open prediction lab</button></div>
             </Panel>
           </div>
+          <Panel className="mt-5">
+            <Heading>Mission 250 · raw-mark targets</Heading>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-lg border border-slate-700 p-3"><p className="text-sm text-slate-400">Minimum target</p><p className="mt-1 font-semibold text-xl">220 / 300</p><p className="mt-1 text-sm text-slate-300">Paper 1: 35/50 · Paper 2: 75/100 correct</p></div>
+              <div className="rounded-lg border border-cyan-300/40 p-3"><p className="text-sm text-cyan-200">Stretch target</p><p className="mt-1 font-semibold text-xl">250 / 300</p><p className="mt-1 text-sm text-slate-300">Paper 1: 40/50 · Paper 2: 85/100 correct</p></div>
+            </div>
+            <button className={secondary + " mt-4"} onClick={() => setTab("Maths Academy")}>Build maths fundamentals</button>
+          </Panel>
           <div className="mt-5 grid gap-4 lg:grid-cols-2">
             {([2, 1] as Paper[]).map(p => <Panel key={p}>
               <Heading>Paper {p} · syllabus coverage</Heading>
@@ -185,6 +199,22 @@ export default function JuneWarRoom() {
             <div className="mt-4 flex flex-wrap gap-2"><Link className={secondary} href="/final-sprint">December sprint archive</Link><Link className={secondary} href="/setter-mock">Setter’s Paper 2</Link><Link className={secondary} href="/setter-paper-1">Setter’s Paper 1</Link><Link className={secondary} href="/twins">Question Twins</Link><Link className={secondary} href="/daily">Original daily practice</Link></div>
           </Panel>
         </>}
+        {tab === "Coworker" && <>
+          <Panel>
+            <div className="flex flex-wrap items-center justify-between gap-3"><Heading>Research coworker</Heading><button className={secondary} onClick={refresh} disabled={feedStatus === "loading"}>Refresh feed</button></div>
+            <p className="mt-2 text-sm text-slate-300" role="status">{feedStatus === "loading" ? "Checking public research feed…" : feedStatus === "ready" ? (feed?.publishedAt ? "Connected · public research batch available" : "Connected · no verified batch published yet") : feed ? "Connection failed · showing last validated cached feed" : "Connection failed · showing bundled source register"}</p>
+            <p className="mt-2 text-xs leading-relaxed text-slate-400">Scheduled research: daily at 10 AM IST through June 2027. Updates appear only after new public evidence is verified and published; the schedule is not a claim of continuous activity.</p>
+            <p className="mt-2 text-xs text-slate-400">Latest published batch: {feed?.publishedAt ? new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" }).format(new Date(feed.publishedAt)) + " IST" : "None yet"}</p>
+            <p className="mt-3 text-xs text-slate-400">Only public source metadata and verified topic observations are published. Personal study records and response sheets are excluded. <LinkOut href={FEED_URL}>View feed JSON</LinkOut>.</p>
+          </Panel>
+          <div className="mt-4 grid grid-cols-2 gap-3"><Metric label="Coworker sources" value={feed?.dataset.sources.length ?? 0} detail="Public source metadata"/><Metric label="Paired topic observations" value={feed?.dataset.observations.length ?? 0} detail="Paper + official final key"/></div>
+          <Panel className="mt-4"><Heading>Latest verified findings</Heading>
+            {feed?.highlights.length ? <div className="mt-3 space-y-3">{feed.highlights.map((h,i)=><div className="rounded-xl border border-slate-700 p-4" key={i}><h3 className="font-semibold text-cyan-200">{h.title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-300">{h.summary}</p><div className="mt-2 flex flex-wrap gap-3 text-xs">{h.sourceIds.map(id=>{const source=feed.dataset.sources.find(s=>s.id===id);return source&&<LinkOut key={id} href={source.url}>{source.title}</LinkOut>})}</div></div>)}</div> : <p className="mt-3 text-sm text-slate-400">No published findings yet. An empty feed is not evidence of exam patterns.</p>}
+            <div className="mt-4 flex flex-wrap gap-2"><button className={secondary} onClick={()=>setTab("Sources")}>Review sources</button><button className={secondary} onClick={()=>setTab("Prediction lab")}>Prediction lab</button></div>
+          </Panel>
+          <Panel className="mt-4"><Heading>Study workflow</Heading><div className="mt-3 grid gap-3 sm:grid-cols-3">{[["Examiner","Analyse question formats, concept families and distractors using documented sources."],["Aspirant","Practise independently, review errors, and test topic coverage against held-out papers."],["Maths tutor","Learn one method at a time, then attempt timed variations."]].map(([title,desc])=><div key={title} className="rounded-lg border border-slate-700 p-3"><p className="font-semibold">{title}</p><p className="mt-1 text-sm text-slate-400">{desc}</p></div>)}</div><button className={primary+" mt-4"} onClick={()=>setTab("Maths Academy")}>Maths Academy</button></Panel>
+        </>}
+        {tab === "Maths Academy" && <MathsAcademy/>}
         {tab === "Practice" && <>
           <Panel>
             <Heading>Build a practice set</Heading>
@@ -216,9 +246,9 @@ export default function JuneWarRoom() {
             <div className="mt-4 flex flex-wrap gap-2">
               <label className={primary + " inline-flex cursor-pointer items-center"}>Import evidence JSON<input type="file" accept=".json,application/json" className="sr-only" onChange={e => { void importJson(e.target.files?.[0]); e.target.value = ""; }}/></label>
               <button className={secondary} onClick={() => exportJson(dataset)}>Export register</button>
-              {dataRaw && <button className={secondary} onClick={() => { if (window.confirm("Remove local imported evidence? The bundled official source links remain.")) { writeKey(PREFIX + "evidence", ""); setNotice("Local import cleared."); } }}>Clear local import</button>}
+              {dataRaw && <button className={secondary} onClick={() => { if (window.confirm("Remove local imported evidence? The public feed and bundled official source links remain.")) { writeKey(PREFIX + "evidence", ""); setNotice("Local import cleared."); } }}>Clear local import</button>}
             </div>
-            <p className="mt-3 text-xs text-slate-400">Imports stay in this browser. Schema validation checks required fields, source types and pairing, not the accuracy of the linked documents. The scheduled research coworker prepares evidence separately; there is no automatic Library-to-website sync yet.</p>
+            <p className="mt-3 text-xs text-slate-400">Imports stay in this browser. Schema validation checks required fields, source types and pairing, not the accuracy of the linked documents. Reviewed public evidence is fetched from the coworker feed automatically. Private Library files and local imports are never uploaded.</p>
           </Panel>
           <div className="mt-5 flex items-center justify-between gap-3"><p className="text-sm font-semibold">{visibleSources.length} of {dataset.sources.length} sources</p><input aria-label="Search sources" className={input + " w-1/2 max-w-xs"} placeholder="Search sources" value={search} onChange={e => setSearch(e.target.value)}/></div>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
