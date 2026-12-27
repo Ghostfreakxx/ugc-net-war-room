@@ -375,24 +375,33 @@ export default function Home() {
               Welcome to the UGC NET Political Science War Room
             </h2>
             <p className="text-slate-400 mt-2">
-              Daily revision for the December 2026 cycle
+              June 2027 preparation and the December 2026 archive
             </p>
           </div>
+
+          <Link
+            href="/june-2027"
+            className="block rounded-2xl border border-cyan-300/50 bg-cyan-400/10 p-5 mb-4 hover:border-cyan-200 transition focus-visible:outline-2 focus-visible:outline-cyan-300"
+          >
+            <p className="text-sm font-medium text-cyan-200">Political Science · June 2027</p>
+            <p className="mt-1 text-2xl font-bold">Open the new War Room</p>
+            <p className="text-slate-300 mt-1">70/30 practice, source register, syllabus coverage and evidence-based prediction lab →</p>
+          </Link>
 
           <Link
             href="/final-sprint"
             className="block rounded-2xl border border-amber-400/60 bg-amber-500/10 p-5 mb-4 hover:border-amber-300 transition"
           >
-            <p className="text-2xl font-bold">🏁 Final Sprint: exam on Wednesday 16 December</p>
+            <p className="text-2xl font-bold">🏁 December 2026 Final Sprint archive</p>
             <p className="text-amber-100 mt-1">
-              4-day catch-up plan, 150+ predicted questions and a last-minute fact sheet →
+              Original catch-up plan, predicted questions and last-minute fact sheet →
             </p>
           </Link>
 
           <TodayBanner />
 
           <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4 mb-8">
-            <Tile href="/final-sprint" icon="🏁" title="Final Sprint" sub="Plan to 16 Dec" accent />
+            <Tile href="/final-sprint" icon="🏁" title="Final Sprint Archive" sub="December 2026 plan" accent />
             <Tile href="/daily" icon="✅" title="Daily MCQ" sub="Incl. predicted set" accent />
             <Tile href="/twins" icon="⚡" title="Question Twins" sub="Last hours: asked ⇄ twist ⇄ remember" accent />
             <Tile href="/real-14-dec" icon="🔥" title="Real 14 Dec Paper 1" sub="Memory-based Shift 1, 46 Qs + pattern" accent />
@@ -402,7 +411,7 @@ export default function Home() {
             <Tile href="/paper1" icon="🧠" title="Paper 1" sub="Teaching & research aptitude" />
             <Tile href="/paper2" icon="📚" title="Paper 2" sub="Political Science notes" />
             <Tile href="/chronology" icon="⏳" title="Chronology" sub="Order-based facts" />
-            <Tile href="/jrf-2027" icon="🎯" title="JRF Predictions" sub="Unit-wise review" />
+            <Tile href="/jrf-2027" icon="🎯" title="December Predictions" sub="Archived unit-wise review" />
             <Tile href="/question-lab" icon="🔬" title="Question Lab" sub="How NTA sets Paper 2" />
             <Tile onClick={() => setActiveSection("Trap Notes")} icon="⚠️" title="Trap Notes" sub={`${trapNotes.length} traps`} />
           </div>
